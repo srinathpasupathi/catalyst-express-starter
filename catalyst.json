@@ -1,0 +1,5 @@
+{
+  "appsail": [
+    { "name": "links-app", "source": "app" }
+  ]
+}

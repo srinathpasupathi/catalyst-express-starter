@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team links</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 id="title">Team links</h1>
+    <p id="empty" hidden>No links yet.</p>
+    <ul id="links"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+    <p id="list-error" class="error" role="alert"></p>
+
+    <h2>Add a link</h2>
+    <form id="add">
+      <label for="url">Address</label>
+      <input id="url" name="url" type="url" required maxlength="2000" placeholder="https://">
+      <label for="link-title">Title</label>
+      <input id="link-title" name="title" required maxlength="120">
+      <label for="token">API token</label>
+      <input id="token" name="token" type="password" required autocomplete="off">
+      <button type="submit">Add link</button>
+      <p id="add-error" class="error" role="alert"></p>
+      <p id="add-done" class="done" role="status"></p>
+    </form>
+  </main>
+  <script src="page.js"></script>
+</body>
+</html>

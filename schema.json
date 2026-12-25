@@ -1,0 +1,9 @@
+{
+  "TeamLinks": {
+    "url_key": { "type": "Var Char", "mandatory": true, "unique": true },
+    "write_token": { "type": "Var Char", "mandatory": true },
+    "link_url": { "type": "Text", "mandatory": true },
+    "link_title": { "type": "Var Char", "mandatory": true },
+    "created_ms": { "type": "BigInt", "mandatory": true }
+  }
+}

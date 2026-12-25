@@ -1,0 +1,13 @@
+{
+  "command": "node index.js",
+  "build_path": "./",
+  "stack": "node24",
+  "memory": 512,
+  "env_variables": {
+    "API_TOKEN": "replace-me",
+    "SITE_TITLE": "Team links"
+  },
+  "scripts": {
+    "predeploy": "npm ci --omit=dev"
+  }
+}

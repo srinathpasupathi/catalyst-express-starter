@@ -1,0 +1,12 @@
+{
+  "name": "catalyst-express-starter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix app && node scripts/make-token.js",
+    "dev": "node dev/server.js",
+    "test": "node --test --test-force-exit test/*.test.js"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.DS_Store
+.env
+.env.*
+REPO.json
+# Has your token in it
+app/app-config.json
