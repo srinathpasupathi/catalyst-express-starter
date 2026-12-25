@@ -1,4 +1,4 @@
-# Express starter for Catalyst AppSail
+# Express starter for Catalyst by Zoho AppSail
 
 Deploy an Express app on [Catalyst by Zoho](https://catalyst.zoho.com/) AppSail, with a short checklist for moving an Express app you already have. The sample app is a shared list of team links with a small web page and its data in Data Store.
 
@@ -153,6 +153,15 @@ Adding an address that's already there answers 409 with the existing link. Other
 - You only need a few small endpoints. A Catalyst [function](https://docs.catalyst.zoho.com/en/serverless/help/functions/introduction/) is less to look after.
 - You need long-lived connections or requests over 30 seconds.
 - Your app needs system packages. Look at [custom runtimes](https://docs.catalyst.zoho.com/en/serverless/help/appsail/custom-runtimes/container-registry-services/), but the Catalyst SDK [isn't available there](https://docs.catalyst.zoho.com/en/serverless/help/appsail/implement-catalyst-sdk/).
+
+## Related examples
+
+- [catalyst-crud-quickstart](https://github.com/srinathpasupathi/catalyst-crud-quickstart): start here: the smallest REST API with a database
+- [catalyst-django-starter](https://github.com/srinathpasupathi/catalyst-django-starter): deploy a Django app, or move your own
+- [catalyst-flask-starter](https://github.com/srinathpasupathi/catalyst-flask-starter): deploy a Flask app, or move your own
+- [catalyst-spring-boot-starter](https://github.com/srinathpasupathi/catalyst-spring-boot-starter): deploy a Spring Boot app, or move your own
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
