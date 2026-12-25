@@ -22,7 +22,7 @@ Measured on 25 December 2026 in the Development environment (India data centre),
 | 4 | **Memory.** The same goes for sessions, caches, rate limits and `setInterval` jobs. An app can run on several instances, and [idle ones are stopped after 5 minutes](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/). Use [Job Scheduling](https://docs.catalyst.zoho.com/en/job-scheduling/) for timed work. | |
 | 5 | **Configuration.** Put your `.env` values under `env_variables` in `app-config.json` and read them with `process.env`. Don't commit that file. Rename a variable called `API_KEY`: AppSail refuses that name. | `app/config.js` |
 | 6 | **SDK.** Call `zcAuth.init(req, { scope })` inside each request, not once at startup. | `app/store.js` |
-| 7 | **Long requests.** A request has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/). Give outside calls a shorter timeout and move long work to a job. | `app/store.js` |
+| 7 | **Long requests.** A request has [30 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/) by default. Give outside calls a shorter timeout and move long work to a job. | `app/store.js` |
 | 8 | **Health check.** Add a route that answers without the database. | `app/app.js` |
 | 9 | **Stop.** On `SIGTERM`, finish the running requests and exit. The docs don't promise a signal, so never keep unsaved data in memory. | `app/index.js` |
 | 10 | **Logs.** Write one line per event to stdout. No log files. Never log request headers: they hold credentials. | `app/log.js` |
@@ -151,8 +151,12 @@ Adding an address that's already there answers 409 with the existing link. Other
 ## When not to use this
 
 - You only need a few small endpoints. A Catalyst [function](https://docs.catalyst.zoho.com/en/serverless/help/functions/introduction/) is less to look after.
-- You need long-lived connections or requests over 30 seconds.
+- You need long-lived connections, or requests that take longer than the default 30 seconds.
 - Your app needs system packages. Look at [custom runtimes](https://docs.catalyst.zoho.com/en/serverless/help/appsail/custom-runtimes/container-registry-services/), but the Catalyst SDK [isn't available there](https://docs.catalyst.zoho.com/en/serverless/help/appsail/implement-catalyst-sdk/).
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
